@@ -762,6 +762,16 @@ h2.courses-title.courses-title--small {
   object-fit: contain;
 }
 
+.course-logo-text {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  font-family: var(--serif);
+  font-size: 34px;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+
 /* Logo positions relative to .courses-nav top */
 .course-logo-item:nth-child(1) {
   top: 16px;
@@ -1158,6 +1168,11 @@ footer {
     top: auto;
     width: 72px;
     height: 56px;
+  }
+
+  .course-logo-text {
+    font-size: 14px;
+    justify-content: center;
   }
 
   .group-grid {
