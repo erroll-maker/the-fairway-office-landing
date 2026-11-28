@@ -5,6 +5,15 @@ const path = require('node:path');
 const PORT = process.env.PORT || 3456;
 const ROOT = __dirname;
 
+// Only these paths are served. Everything else (server.js, .git, CLAUDE.md,
+// .claude, and anything outside this folder) returns 404.
+const PUBLIC_FILES = new Set([
+  'index.html',
+  'styles.css',
+  'script.js',
+  'FairwayOffice - HD 720p.mp4',
+]);
+
 const MIME = {
   '.html': 'text/html',
   '.css': 'text/css',
@@ -20,10 +29,32 @@ const MIME = {
 
 http
   .createServer((req, res) => {
-    let urlPath = decodeURIComponent(req.url.split('?')[0]);
+    let urlPath;
+    try {
+      urlPath = decodeURIComponent(req.url.split('?')[0]);
+    } catch {
+      res.writeHead(400);
+      res.end('Bad request');
+      return;
+    }
+    if (urlPath.includes('\0')) {
+      res.writeHead(400);
+      res.end('Bad request');
+      return;
+    }
     if (urlPath === '/') urlPath = '/index.html';
 
-    const filePath = path.join(ROOT, urlPath);
+    const filePath = path.resolve(ROOT, '.' + urlPath);
+    const relPath = path.relative(ROOT, filePath).split(path.sep).join('/');
+    const isPublic =
+      !relPath.startsWith('..') &&
+      !path.isAbsolute(relPath) &&
+      (PUBLIC_FILES.has(relPath) || relPath.startsWith('assets/'));
+    if (!isPublic) {
+      res.writeHead(404);
+      res.end('Not found');
+      return;
+    }
     const ext = path.extname(filePath);
     const contentType = MIME[ext] || 'application/octet-stream';
 
