@@ -1,20 +1,22 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for Claude Code when working in this repository.
 
-## Repository Purpose
+## What this is
 
-This is a business documents repository for **The Fairway Office** project — not a software codebase. No build, lint, or test commands apply.
+The public landing page for The Fairway Office, a luxury hosted golf travel company on the Costa del Sol. It is a static site served by a small Node server. The live site runs on Railway.
 
-## Contents
+## Files
 
-- `documents/` — Budget proposals and concept documents (`.docx`, `.pdf`), including Spanish translations
-- `TFO-Versión 3.png` — Logo/branding asset
-- `FairwayOffice - HD 720p.mp4` — Video asset
-- `The Fairway Office.pdf` — Main project document
+- `index.html`, `styles.css`, `script.js`: the page, its styles and its behaviour
+- `assets/`: images and SVGs used by the page
+- `FairwayOffice - HD 720p.mp4`: the hero video
+- `server.js`: static file server with HTTP range support for the video
+- `.claude/launch.json`: local preview configuration (port 3456)
 
-## Working with Files
+## Working here
 
-- `.docx` files: use the `/docx` skill to read, edit, or produce Word documents
-- `.pdf` files: use the `pdf` skill for extraction or manipulation
-- Assets (`png`, `mp4`): binary files, handle with care
+- Run locally with `node server.js`, then open http://localhost:3456
+- There is no build step, linter or test suite
+- Keep all copy and styling changes inside the three page files; do not add dependencies
+- `.claude/settings.local.json` is personal and ignored by git
