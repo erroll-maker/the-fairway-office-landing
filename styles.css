@@ -790,9 +790,9 @@ h2.courses-title.courses-title--small {
   height: 66px;
 }
 .course-logo-item--small {
-  left: 76px;
+  left: 36px;
   top: 394px;
-  width: 105px;
+  width: 188px;
   height: 72px;
 }
 
@@ -1166,7 +1166,7 @@ footer {
   .course-logo-item--small {
     left: auto;
     top: auto;
-    width: 72px;
+    width: 100px;
     height: 56px;
   }
 
