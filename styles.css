@@ -1441,7 +1441,7 @@ footer {
     --course-bg: url('assets/course-bg-3.jpg');
   }
   .course-panel:nth-child(7) {
-    --course-bg: url('assets/course-bg-4.jpg');
+    --course-bg: url('assets/courses-bg.jpg');
   }
   .course-panel:nth-child(9) {
     --course-bg: url('assets/course-bg-5.jpg');
